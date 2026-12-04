@@ -14,8 +14,8 @@
 .cb-send{flex-shrink:0;padding:9px 14px;border:0;border-radius:10px;background:#1241C3;color:#fff;font-weight:700;font-size:13px}
 .cb-send:disabled{opacity:.45}
 
-/* 상태 B: 대화 + 조건 패널 */
-.cb-page{display:grid;grid-template-columns:minmax(0,1fr);gap:20px;max-width:1120px;margin:0 auto;align-items:start}
+/* 상태 B: 대화(70%) + 추천 일정 패널(20%), 남는 10%는 양끝 5%씩 여백 */
+.cb-page{display:grid;grid-template-columns:70% 20%;justify-content:center;gap:0;width:100%;margin:0 auto;align-items:start}
 .cb-chat{display:flex;flex-direction:column;height:calc(100vh - 200px);min-height:480px;padding:20px 24px;background:#fff;border:1px solid #E0E1EA;border-radius:22px}
 .cb-chat-head{display:flex;justify-content:space-between;align-items:center;padding-bottom:12px;border-bottom:1px solid #EEEDF2}
 .cb-new{border:0;background:none;color:#0D3DC4;font-size:13px;font-weight:700}
@@ -51,12 +51,30 @@
 .cb-region-list button:hover{background:#F2F0F8}
 .cb-region-picker button:disabled{opacity:.5;cursor:default}
 
+/* 추천 일정 패널 (대화창에서 뺀 '추천하는 일정'을 정리해 보여줌). 색감은 기존과 동일하게 유지. */
+.cb-plan{display:flex;flex-direction:column;height:calc(100vh - 200px);min-height:480px;margin-left:16px;padding:20px;background:#fff;border:1px solid #E0E1EA;border-radius:22px;overflow:hidden}
+.cb-plan-head{font-weight:700;color:#101722;padding-bottom:12px;border-bottom:1px solid #EEEDF2}
+.cb-plan-body{flex:1;overflow-y:auto;padding-top:14px;display:flex;flex-direction:column;gap:12px}
+.cb-plan-saved{margin:0;padding:6px 10px;border-radius:8px;background:#E8E4F3;color:#1241C3;font-size:12px;font-weight:700;text-align:center}
+.cb-plan-region{margin:0;color:#0D3DC4;font-size:14px;font-weight:700}
+.cb-plan-days{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.cb-plan-days li{display:flex;flex-direction:column;gap:3px;padding:10px 12px;background:#F7F6FA;border-radius:10px}
+.cb-plan-day{font-size:12px;font-weight:700;color:#2B5DE7}
+.cb-plan-places{font-size:14px;line-height:1.6;color:#21439E}
+.cb-plan-empty{color:#8A8FB0;font-size:13px;line-height:1.7;padding-top:14px}
+
+/* 대화창에서 일정 대신 보여주는 강조 알림 */
+.cb-plan-notice{margin:10px 0 0;padding:10px 14px;border-radius:12px;background:#E8E4F3;color:#0D3DC4;font-size:13px;font-weight:700;line-height:1.6}
+
 /* 데스크톱: 채팅창이 (헤더·푸터를 뺀) 남은 높이를 정확히 채운다. */
 @media(min-width:851px){
   .cb-page{height:100%;align-items:stretch}
   .cb-chat{height:100%}
+  .cb-plan{height:100%}
 }
 
 @media(max-width:850px){
+  .cb-page{grid-template-columns:1fr}
   .cb-chat{height:auto;min-height:60vh}
+  .cb-plan{height:auto;min-height:auto;margin-left:0;margin-top:16px}
 }

@@ -2,6 +2,8 @@ import { useState } from 'react';
 import ChatStart from './components/ChatStart';
 import ChatMessages from './components/ChatMessages';
 import ChatComposer from './components/ChatComposer';
+import ChatPlanPanel from './components/ChatPlanPanel';
+import { splitRecommendation } from './recommendationFormat';
 import { CHAT_INTRO } from './chatIntro';
 import '../../css/AiChatPage.css';
 
@@ -55,6 +57,11 @@ export default function AiChatPage({
   const saveSelectedCourse = () => saveCourse(startDateInput || null, selectedCourseId);
   const savedCourseNumber = multipleCourses ? candidateIds.indexOf(selectedCourseId) + 1 : 1;
   const needsStartDate = courseSaveStatus === 'ask' && !lastRecommendation?.conditions?.startDate;
+  // 오른쪽 패널에 보여줄 코스: 저장했으면 저장한 번호, 아니면 1번(추천 1위)을 보여준다
+  const planCourses = recommendationMessage ? splitRecommendation(recommendationMessage.content).courses : [];
+  const planSaved = courseSaveStatus === 'saved' || courseSaveStatus === 'guest-saved';
+  const planNumber = planSaved ? savedCourseNumber : 1;
+  const planCourse = planCourses.find((course) => course.num === planNumber) || planCourses[0] || null;
   const lastMessage = messages.at(-1);
   const awaitingConfirmation = !busy && lastMessage?.role === 'ASSISTANT' && lastMessage.content.includes('조건을 확인해 주세요');
   // 세션 생성 시 저장되는 첫 INTRO 인사말은 시작 화면에서 이미 보여줬으므로 대화창에서는 생략한다.
@@ -124,6 +131,7 @@ export default function AiChatPage({
           </p>
         )}
       </div>
+      <ChatPlanPanel course={planCourse} saved={planSaved} />
     </section>
   );
 }
